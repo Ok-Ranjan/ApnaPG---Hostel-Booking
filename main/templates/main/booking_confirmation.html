@@ -1,0 +1,31 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Booking Confirmation{% endblock %}
+
+{% block content %}
+<div class="my-5 text-center">
+    <h2 class="text-success">Booking Confirmed!</h2>
+    <p>Thank you, <b>{{ booking.name }}</b>. Your booking has been received.</p>
+
+    <div class="card mx-auto" style="max-width: 400px;">
+        <div class="card-body">
+            <h5 class="card-title">{{ booking.room.name }}</h5>
+            <p class="text-muted">{{ booking.room.location }}</p>
+            <p><b>Check-in:</b> {{ booking.checkin }}</p>
+            <p><b>Check-out:</b> {{ booking.checkout }}</p>
+            <p><b>Guests:</b> {{ booking.guests }}</p>
+            <p><b>Status:</b> 
+                {% if booking.status == "Confirmed" %}
+                    <span class="badge bg-success">{{ booking.status }}</span>
+                {% elif booking.status == "Cancelled" %}
+                    <span class="badge bg-danger">{{ booking.status }}</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">{{ booking.status }}</span>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <a href="/" class="btn btn-primary mt-4">Back to Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'main/base.html' %}
+{% block title %}Weekly Mess Menu{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <!-- Today's Menu -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4 class="card-title text-primary">🍽 Today's Menu ({{ today }})</h4>
+            {% if today_meals %}
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Breakfast:</strong> {{ today_meals.Breakfast|default:"-" }}</li>
+                    <li class="list-group-item"><strong>Lunch:</strong> {{ today_meals.Lunch|default:"-" }}</li>
+                    <li class="list-group-item"><strong>Dinner:</strong> {{ today_meals.Dinner|default:"-" }}</li>
+                </ul>
+            {% else %}
+                <p class="text-muted">No menu available for today.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Weekly Menu Table -->
+    <h4 class="mb-3">📅 Full Weekly Menu</h4>
+    <table class="table table-bordered table-hover text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Day</th>
+                <th>Breakfast</th>
+                <th>Lunch</th>
+                <th>Dinner</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for day, meals in menu_by_day.items %}
+                <tr {% if day == today %}class="table-success"{% endif %}>
+                    <td>{{ day }}</td>
+                    <td>{{ meals.Breakfast|default:"-" }}</td>
+                    <td>{{ meals.Lunch|default:"-" }}</td>
+                    <td>{{ meals.Dinner|default:"-" }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

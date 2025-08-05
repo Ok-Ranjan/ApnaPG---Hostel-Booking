@@ -1,0 +1,52 @@
+{% extends 'main/base.html' %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">My Profile</h2>
+
+    <div class="card p-3 mb-4 shadow-sm">
+        <h4>{{ request.user.username }}</h4>
+        <p>Email: {{ request.user.email }}</p>
+        <p>Joined: {{ request.user.date_joined|date:"F j, Y" }}</p>
+    </div>
+
+    <h4>My Bookings</h4>
+    {% if bookings %}
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Status</th>
+                        <th>Booked On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.room.name }}</td>
+                        <td>{{ booking.checkin }}</td>
+                        <td>{{ booking.checkout }}</td>
+                        <td>
+                            {% if booking.status == "Confirmed" %}
+                                <span class="badge bg-success">{{ booking.status }}</span>
+                            {% elif booking.status == "Pending" %}
+                                <span class="badge bg-warning">{{ booking.status }}</span>
+                            {% else %}
+                                <span class="badge bg-danger">{{ booking.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ booking.booked_on|date:"F j, Y H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No bookings found.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'main/base.html' %}
+{% block title %}Facilities{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">Our Facilities</h2>
+    <p class="text-center text-muted">We ensure your stay is comfortable and enjoyable.</p>
+
+    <div class="row text-center">
+        {% for facility in facilities %}
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card shadow-sm p-4 h-100">
+                <i class="{{ facility.icon }} fa-3x text-primary mb-3"></i>
+                <h5>{{ facility.name }}</h5>
+                <p class="text-muted">{{ facility.description }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No facilities added yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

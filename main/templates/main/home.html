@@ -1,0 +1,76 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Home - ApnaPG{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-dark text-white text-center p-5 rounded" 
+     style="background:url('https://source.unsplash.com/1600x500/?hotel,room') center/cover;">
+    <h1 class="fw-bold">Find Your Perfect Stay</h1>
+    <p>Affordable Rooms & Mess Facilities Across Your City</p>
+</div>
+
+<!-- menu Card -->
+<!-- <div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title text-primary">🍽 Today's Mess Menu ({{ today }})</h4>
+            {% if today_meals %}
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Breakfast:</strong> {{ today_meals.Breakfast|default:"-" }}</li>
+                    <li class="list-group-item"><strong>Lunch:</strong> {{ today_meals.Lunch|default:"-" }}</li>
+                    <li class="list-group-item"><strong>Dinner:</strong> {{ today_meals.Dinner|default:"-" }}</li>
+                </ul>
+                <a href="{% url 'weekly_menu' %}" class="btn btn-outline-primary mt-3">View Full Menu</a>
+            {% else %}
+                <p class="text-muted">No menu available for today.</p>
+            {% endif %}
+        </div>
+    </div>
+</div> -->
+
+
+<!-- Search Bar -->
+<div class="search-bar bg-white p-3 rounded shadow mt-4">
+    <form class="row g-3">
+        <div class="col-md-3 col-6">
+            <input type="text" class="form-control" placeholder="Location">
+        </div>
+        <div class="col-md-2 col-6">
+            <input type="date" class="form-control">
+        </div>
+        <div class="col-md-2 col-6">
+            <input type="date" class="form-control">
+        </div>
+        <div class="col-md-2 col-6">
+            <input type="number" class="form-control" placeholder="Guests">
+        </div>
+        <div class="col-md-3 col-12">
+            <button class="btn btn-warning w-100">Search</button>
+        </div>
+    </form>
+</div>
+
+<!-- Featured Rooms -->
+<div class="my-5">
+    <h2 class="mb-4">Featured Stays</h2>
+    <div class="row g-4">
+        {% for room in rooms %}
+        <div class="col-md-4">
+            <div class="card">
+                <img src="{{ room.image.url }}" class="card-img-top" alt="{{ room.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ room.name }}</h5>
+                    <p class="card-text">{{ room.location }}</p>
+                    <p class="fw-bold text-warning">₹{{ room.price_per_night }} / night</p>
+                    <p class="text-muted">⭐ {{ room.rating }}</p>
+                    <a href="{% url 'room_detail' room.id %}" class="btn btn-dark w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No rooms available right now.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
